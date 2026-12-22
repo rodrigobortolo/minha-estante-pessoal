@@ -92,11 +92,11 @@ const COLUNAS_CSV = [
   ["id", "ID (não altere)"], ["titulo", "Título"], ["tipo", "Tipo"], ["status", "Status"], ["serie", "Série"],
   ["volume", "Volume"], ["totalSerie", "Total da série"], ["autor", "Autor"], ["editora", "Editora"],
   ["ano", "Ano"], ["paginas", "Páginas"], ["isbn", "ISBN"], ["nota", "Nota"], ["preco", "Preço"],
-  ["dataLeitura", "Lido em"], ["favorito", "Favorito"], ["generos", "Gêneros"], ["tags", "Tags"], ["obs", "Observações"],
+  ["dataLeitura", "Lido em"], ["favorito", "Favorito"], ["generos", "Gêneros"], ["tags", "Tags"], ["obs", "Sinopse"], ["resumo", "Meu resumo"],
   ["dataCompra", "Data da compra"], ["lojaCompra", "Loja"], ["valorEstimado", "Valor estimado"],
   ["estado", "Estado"], ["especial", "Edição especial"], ["numeracao", "Numeração"],
   ["situacaoSerie", "Situação da coleção"], ["periodicidade", "Periodicidade"],
-  ["vezesLido", "Vezes lido"], ["copias", "Cópias"], ["anotacao", "Minhas notas"], ["ganhei", "Ganhei (presente)"],
+  ["vezesLido", "Vezes lido"], ["copias", "Cópias"], ["anotacao", "Minhas anotações"], ["ganhei", "Ganhei (presente)"],
 ];
 const NOMES_SITUACAO_SERIE = { FIXED: "Quantidade fixa", RELEASING: "Em publicação", FINISHED: "Terminada", HIATUS: "Em hiato", CANCELLED: "Cancelada" };
 const NOMES_STATUS = { tenho: "Tenho", lendo: "Lendo", lido: "Lido", desejo: "Lista de desejos", naotenho: "Não tenho" };
@@ -183,8 +183,9 @@ const SINONIMOS_CSV = {
   favorito: ["favorito", "fav", "favorite"], tags: ["tags", "etiquetas", "marcadores"],
   generos: ["generos", "genero", "genre", "genres", "categoria", "categorias"],
   obs: ["observacoes", "obs", "notas", "sinopse", "descricao", "comentarios"],
+  resumo: ["meuresumo", "resumo"],
   vezesLido: ["vezeslido", "releituras", "leituras"], copias: ["copias", "quantidade", "exemplares"],
-  anotacao: ["minhasnotas", "anotacao", "anotacoes", "notapessoal"],
+  anotacao: ["minhasanotacoes", "minhasnotas", "anotacao", "anotacoes", "notapessoal"],
   ganhei: ["ganhei", "ganheipresente", "presente", "ganho"],
 };
 
@@ -344,7 +345,7 @@ async function importarLinhas(linhas, origemNome) {
    • uma aba "Como usar" com as instruções.
 ------------------------------------------------------------------ */
 const LARGURAS_XLSX = { vezesLido: 8, copias: 7, anotacao: 30, situacaoSerie: 16, periodicidade: 13, dataCompra: 12, lojaCompra: 16, valorEstimado: 12, estado: 11, especial: 22, numeracao: 11, id: 14, titulo: 42, tipo: 10, status: 15, serie: 28, volume: 8, totalSerie: 9, autor: 26,
-  editora: 20, ano: 7, paginas: 8, isbn: 16, nota: 6, preco: 10, dataLeitura: 12, favorito: 9, generos: 24, tags: 20, obs: 40 };
+  editora: 20, ano: 7, paginas: 8, isbn: 16, nota: 6, preco: 10, dataLeitura: 12, favorito: 9, generos: 24, tags: 20, obs: 40, resumo: 40 };
 
 function valorExcel(i, campo) {
   const v = i[campo];

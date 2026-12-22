@@ -1087,3 +1087,50 @@ dialog.ficha .ficha-rodape {
 .perfil-abrir b { font-weight: 600; overflow-wrap: anywhere; }
 .perfil-abrir small { color: var(--suave); font-size: 13px; }
 .btn.perigo { border-color: var(--perigo); color: var(--perigo); }
+
+/* ---------- 33. TEXTOS DA FICHA E COMPLETAR FICHAS ---------- */
+.texto-ficha { margin-top: 14px; }
+.texto-ficha h3 { margin: 0 0 4px; font-size: 14px; font-weight: 600; }
+.texto-ficha .obs { margin-top: 0; }
+.completar { max-width: 860px; margin: 0 auto; display: grid; gap: 16px; }
+.completar h2, .completar h3, .completar p { margin: 0; }
+.fi-topo { display: grid; gap: 8px; }
+.fi-topo p { font-size: 14px; color: var(--suave); }
+.fi-topo p b { color: var(--tinta); }
+.fi-filtros { display: flex; flex-wrap: wrap; gap: 8px; }
+.fi-filtros select { flex: 1 1 150px; min-height: 44px; padding: 0 10px; font: inherit; color: var(--tinta); background: var(--papel); border: 1px solid var(--borda-forte); border-radius: var(--raio); }
+#formFila { display: grid; gap: 14px 24px; background: var(--papel); border: 1px solid var(--borda); border-radius: 16px; padding: 18px; }
+.fi-capa { all: unset; box-sizing: border-box; cursor: pointer; width: 112px; align-self: start; }
+.fi-capa:focus-visible { outline: 2px solid var(--acento); outline-offset: 3px; border-radius: 6px; }
+.fi-dados { display: grid; gap: 16px; align-content: start; min-width: 0; }
+.fi-titulo { display: grid; gap: 4px; justify-items: start; align-content: start; }
+.fi-dados h3 { font-size: 21px; font-weight: 700; line-height: 1.2; overflow-wrap: anywhere; }
+.fi-detalhe { font-size: 14px; color: var(--suave); }
+.fi-campo { display: grid; gap: 6px; justify-items: start; }
+.fi-rotulo { font-size: 14px; font-weight: 600; }
+.fi-campo input:not([type="checkbox"]), .fi-campo textarea { width: 100%; box-sizing: border-box; min-height: 44px; padding: 9px 12px; font: inherit; font-size: 16px; color: var(--tinta);
+  background: var(--papel); border: 1px solid var(--borda-forte); border-radius: var(--raio); }
+.fi-campo textarea { resize: vertical; line-height: 1.5; }
+.fi-campo input[type="number"], .fi-campo input[type="date"] { max-width: 190px; }
+.fi-campo .marcar { display: flex; align-items: center; gap: 8px; font-size: 14px; min-height: 32px; }
+.fi-sugestoes { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 14px; color: var(--suave); }
+.fi-foto { display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; }
+.fi-naotem { font-size: 14px; min-height: 28px; }
+.fi-botoes { display: flex; flex-wrap: wrap; gap: 8px; border-top: 1px solid var(--borda); padding-top: 14px; }
+.fi-botoes .btn { min-height: 44px; }
+.fi-botoes .espaco { flex: 1; }
+@media (min-width: 760px) {
+  #formFila { grid-template-columns: 240px minmax(0, 1fr); padding: 24px; }
+  .fi-capa { width: 240px; }
+  .fi-botoes { grid-column: 1 / -1; }
+}
+@media (max-width: 759px) {
+  /* no celular os botões ficam sempre à mão, acima da barra de abas */
+  .fi-botoes { position: sticky; bottom: calc(58px + env(safe-area-inset-bottom)); grid-column: 1 / -1; margin: 0 -18px -18px; padding: 10px 12px; background: var(--papel); border-radius: 0 0 16px 16px; }
+  #formFila { grid-template-columns: 112px minmax(0, 1fr); gap: 16px; }
+  .fi-dados { display: contents; }
+  .fi-campo { grid-column: 1 / -1; }
+  .fi-botoes .espaco { display: none; }
+  .fi-botoes .btn { flex: 1 1 auto; padding: 0 10px; }
+  body:has(.completar) .fab { display: none; }
+}

@@ -47,7 +47,7 @@ function itensVisiveis() {
     compra:   (a, b) => (b.dataCompra || "").localeCompare(a.dataCompra || "") || b.criadoEm - a.criadoEm,
   };
   lista.sort(comparar[ordem]);
-  // na busca, quem bate no título, série ou autor vem antes de quem bate só na sinopse
+  // na busca, quem bate no título, série ou autor vem antes de quem bate só nos textos
   if (palavras.length) {
     const principais = lista.filter(i => casaBusca(i, palavras, false));
     return [...principais, ...lista.filter(i => !principais.includes(i))];
@@ -61,8 +61,8 @@ function textoBusca(t) {
     .replace(/[^a-z0-9]+/g, " ").trim();
 }
 function casaBusca(i, palavras, comSinopse = true) {
-  const campos = [i.titulo, i.serie, i.autor, i.editora, i.isbn, i.lojaCompra, i.anotacao,
-                  ...(i.tags || []), ...(i.generos || []), comSinopse ? i.obs : ""];
+  const campos = [i.titulo, i.serie, i.autor, i.editora, i.isbn, i.lojaCompra,
+                  ...(i.tags || []), ...(i.generos || []), ...(comSinopse ? [i.obs, i.resumo, i.anotacao] : [])];
   const texto = " " + textoBusca(campos.join(" ")) + " ";
   return palavras.every(p => texto.includes(p));
 }
@@ -260,7 +260,7 @@ function desenhar() {
   atualizarBotaoFiltros();
 
   // Um objeto que liga cada visão à função que a desenha
-  const desenhos = { inicio: desenharInicio, arrumar: desenharArrumar, itens: desenharGrade, tabela: desenharTabela, series: desenharSeries, stats: desenharStats, faltantes: desenharFaltantes };
+  const desenhos = { inicio: desenharInicio, arrumar: desenharArrumar, completar: desenharCompletar, itens: desenharGrade, tabela: desenharTabela, series: desenharSeries, stats: desenharStats, faltantes: desenharFaltantes };
   $("grade").className = visao === "itens" || visao === "series" ? "grade" : "";
   desenhos[visao]();
 }

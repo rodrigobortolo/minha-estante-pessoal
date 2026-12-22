@@ -25,7 +25,7 @@ function abrirFormulario(item, preset = null) {
 
   if (item) {
     // preenche cada campo com o valor salvo
-    for (const campo of ["tipo", "status", "titulo", "serie", "volume", "autor", "editora", "ano", "paginas", "isbn", "nota", "obs", "totalSerie", "codigoBarras"]) {
+    for (const campo of ["tipo", "status", "titulo", "serie", "volume", "autor", "editora", "ano", "paginas", "isbn", "nota", "obs", "resumo", "anotacao", "totalSerie", "codigoBarras"]) {
       form.elements[campo].value = item[campo] ?? "";
     }
     form.elements.preco.value = item.preco ?? "";
@@ -227,7 +227,9 @@ form.addEventListener("submit", async (e) => {
     isbn: d.isbn.value.replace(/[^0-9Xx]/g, ""),  // guarda só números
     codigoBarras: d.codigoBarras.value,           // revistas (igual em todas as edições)
     nota: Number(d.nota.value),
-    obs: d.obs.value.trim(),
+    obs: d.obs.value.trim(),                      // sinopse
+    resumo: d.resumo.value.trim(),
+    anotacao: d.anotacao.value.trim(),
     capa: capaAtual,
     preco: d.preco.value ? Number(d.preco.value) : null,
     ganhei: d.ganhei.checked,

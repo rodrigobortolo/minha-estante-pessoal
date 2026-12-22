@@ -62,6 +62,7 @@
         <button type="button" id="btnFaltantes" class="so-celular">✅ Volumes que faltam</button>
         <hr>
         <button type="button" id="btnSelecionar" aria-pressed="false">☑️ Selecionar vários</button>
+        <button type="button" id="btnCompletar">📝 Completar fichas</button>
         <button type="button" id="btnArrumar">🧹 Arrumar a estante <small id="contaArrumar"></small></button>
         <button type="button" id="btnSemCapa">🖼️ Itens sem capa</button>
         <button type="button" id="btnCapasPasta" title="Usa as imagens da pasta img do site (publicadas junto no GitHub)">📁 Capas da pasta img</button>
@@ -294,9 +295,9 @@
         </label>
         <div class="previa" id="previa"></div>
       </div>
-      <label class="dupla">Observações
-        <textarea name="obs" rows="2" placeholder="Ex.: edição especial, estado de conservação…"></textarea>
-      </label>
+      <label class="cheio">Sinopse <textarea name="obs" rows="4" placeholder="Do que trata a história?"></textarea></label>
+      <label class="cheio">Meu resumo <textarea name="resumo" rows="4" placeholder="Com as suas palavras: o que acontece, o que achou…"></textarea></label>
+      <label class="cheio">Minhas anotações <textarea name="anotacao" rows="2" placeholder="Ex.: lombada 46, veio com pôster, emprestado…"></textarea></label>
     </div>
     </div><!-- fim .rolagem -->
     <!-- aviso de item repetido (aparece só quando necessário) -->
@@ -561,6 +562,7 @@
 <script src="js/19-pagina-inicial.js" defer></script>
 <script src="js/20-arrumar-loja.js" defer></script>
 <script src="js/21-retrospectiva.js" defer></script>
+<script src="js/22-completar.js" defer></script>
 <script src="js/23-situacao.js" defer></script>
 <script src="js/24-capas-pasta.js" defer></script>
 </body>

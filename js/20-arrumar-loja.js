@@ -205,7 +205,11 @@ function desenharArrumar() {
         <div class="ar-faltando">
           ${PENDENCIAS.map(([campo, nome]) => `<button type="button" class="btn" data-ar="pendentes" data-campo="${campo}" ${f[campo] ? "" : "disabled"}><b>${f[campo]}</b>&nbsp;${nome}</button>`).join("")}
         </div>
-        <p class="dica">Toque para ver esses itens na Estante e completar aos poucos.</p>
+        <p class="dica">Toque para ver esses itens na Estante, ou complete um por vez:</p>
+        <div class="ar-linha"><button type="button" class="btn principal" data-ar="completar">📝 Completar fichas</button></div>
+        ${textosParaMover().length ? `<div class="ar-cartao"><b>${textosParaMover().length} sinopses são só o número da edição</b>
+          <span class="dica" style="margin:0">Ex.: "${escapar(textosParaMover()[0].obs.trim())}". Esse texto combina mais com Minhas anotações.</span>
+          <div class="ar-linha"><button type="button" class="btn" data-ar="moverTextos">Mover para Minhas anotações</button></div></div>` : ""}
       </section>
       ${lerIgnorados().size ? `<p class="dica">Você marcou ${lerIgnorados().size} como "não é problema".
         <button type="button" class="link" data-ar="mostrarIgnorados">Mostrar de novo</button></p>` : ""}
@@ -265,6 +269,8 @@ $("grade").addEventListener("click", async (e) => {
     if (valor === "") return avisar("Digite o número do volume.");
     return corrigir([{ ...copia(x.item), volume: Number(valor) }], [x.item], `"${x.item.titulo}": volume ${valor}.`);
   }
+  if (acao === "completar") return abrirFila();
+  if (acao === "moverTextos") return moverParaAnotacoes();
   if (acao === "pendentes") return verPendentes(botao.dataset.campo);
   if (acao === "listaAuto") return listaAutomatica(botao.dataset.lista);
   if (acao === "cartoons") return trocarCartoons();

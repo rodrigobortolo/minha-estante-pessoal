@@ -135,7 +135,6 @@ function abrirFicha(id, manterRolagem = false) {
     ["Edição especial", [...(i.especial || []).map(e => NOMES_ESPECIAL[e] || e), i.numeracao && "nº " + i.numeracao].filter(Boolean).join(" · "), "especial"],
     ["Leituras", i.vezesLido > 1 ? `${i.vezesLido} vezes` : "", "vezesLido"],
     ["Cópias", i.copias > 1 ? `${i.copias} exemplares` : "", "copias"],
-    ["Minhas notas", i.anotacao || "", "anotacao"],
         ["Adicionado em", i.criadoEm > 1e12 ? new Date(i.criadoEm).toLocaleDateString("pt-BR") : "", ""],
   ].filter(([, valor]) => valor);
   const origem = i.origem || {};
@@ -242,7 +241,8 @@ function abrirFicha(id, manterRolagem = false) {
         <dl class="dados">
           ${campos.map(([nome, valor, campo]) => `<dt>${nome}</dt><dd>${valorFicha(campo, valor)}${marca(campo)}</dd>`).join("")}
         </dl>
-        ${i.obs ? `<div class="obs">${escapar(i.obs)}${marca("obs")}</div>` : ""}
+        ${[["Sinopse", i.obs, marca("obs")], ["Meu resumo", i.resumo, ""], ["Minhas anotações", i.anotacao, ""]].filter(([, texto]) => texto)
+          .map(([nome, texto, m]) => `<section class="texto-ficha"><h3>${nome}${m}</h3><div class="obs">${escapar(texto)}</div></section>`).join("")}
         ${Object.keys(origem).length ? `<p class="dica">🌐 trazido da Minha Estante${i.fonteDados ? ` (${escapar(nomeCurto(i.fonteDados))})` : ""}
            · ✍️ digitado por você${origem.capa ? ` · capa: ${origem.capa === "online" ? "🌐 " + escapar(nomeCurto(fonteCampo("capa"))) : "✍️"}` : ""}</p>` : ""}
         ${blocoSerie}
@@ -416,7 +416,7 @@ async function excluirItem(id) {
 
 // Arruma itens com dados "tortos" (ex.: título ou ISBN que vieram como número
 // de uma planilha). Só na memória: o que está salvo não muda.
-const CAMPOS_TEXTO = ["titulo", "serie", "autor", "editora", "isbn", "obs", "codigoBarras", "dataLeitura", "tipo", "status"];
+const CAMPOS_TEXTO = ["titulo", "serie", "autor", "editora", "isbn", "obs", "resumo", "anotacao", "codigoBarras", "dataLeitura", "tipo", "status"];
 const CAMPOS_NUMERO = ["volume", "totalSerie", "ano", "paginas", "nota", "paginaAtual"];
 function sanear(i) {
   const x = { ...i };

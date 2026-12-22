@@ -206,6 +206,21 @@ function blocoCompras(ano) {
     </section>`;
 }
 
+// Quantas fichas já estão completas, com atalho para a fila (22-completar.js)
+function blocoCompletar() {
+  const completas = itens.filter(fichaCompleta).length;
+  if (completas === itens.length) return "";
+  const maiores = PENDENCIAS.filter(p => !p[3]).map(p => [p[1], itens.filter(p[2]).length]).filter(p => p[1]).sort((a, b) => b[1] - a[1]).slice(0, 3);
+  return `
+    <section class="in-cartao">
+      <h3>Fichas completas</h3>
+      <p class="in-grande"><b>${milhar(completas)}</b> de ${milhar(itens.length)}</p>
+      <span class="in-barra"><span style="width:${completas / itens.length * 100}%"></span></span>
+      <p>O que mais falta: ${maiores.map(([nome, n]) => `${milhar(n)} ${nome}`).join(", ")}.</p>
+      <button type="button" class="btn principal" data-inicio="completar">Completar fichas</button>
+    </section>`;
+}
+
 /* ---- 5. Chegaram por último: volumes da mesma coleção ficam juntos ---- */
 function blocoChegaram() {
   const SEMANA = 7 * 86400000;
@@ -279,7 +294,7 @@ function desenharInicio() {
       ${blocoLeituraAtual(lendo)}
       ${secaoInicio("Próximos lançamentos", blocoLanc && `<div class="in-lista">${blocoLanc}</div>`)}
       ${blocoQuase(series)}
-      <div class="in-cartoes">${blocoLerDepois(series)}${blocoLeituras(ano)}${blocoCompras(ano)}</div>
+      <div class="in-cartoes">${blocoLerDepois(series)}${blocoLeituras(ano)}${blocoCompras(ano)}${blocoCompletar()}</div>
       ${blocoChegaram()}
       <footer class="in-rodape">Minha Estante Pessoal · versão ${VERSAO_APP} (${DATA_VERSAO}) · ${ondeSalva}</footer>
     </div>` : `
@@ -309,6 +324,7 @@ $("grade").addEventListener("click", (e) => {
   const acao = e.target.closest("[data-inicio]")?.dataset.inicio;
   if (!acao) return;
   if (acao === "escanear") return abrirScanner();
+  if (acao === "completar") return abrirFila();
   if (acao === "novo") return abrirFormulario(null);
   if (acao === "colecao") return abrirNovaColecao();
   if (acao === "desejos") return filtrarPor("status", "desejo");

@@ -4,7 +4,9 @@
 ------------------------------------------------------------------ */
 const MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
 
-// O que pode faltar num item: [filtro, nome, teste]. Usado em "Arrumar a estante" e no filtro da Estante
+// O que pode faltar num item: [filtro, nome, teste, extra]. Usado em "Completar fichas" (22), em
+// "Arrumar a estante" e no filtro da Estante. "Extra" não conta para a ficha ficar completa.
+// item.semDado guarda o que você marcou como "Não tem / não sei".
 const PENDENCIAS = [
   ["semcapa", "sem capa", i => !i.capa],
   ["semautor", "sem autor", i => vazio(i.autor)],
@@ -12,9 +14,11 @@ const PENDENCIAS = [
   ["semano", "sem ano", i => vazio(i.ano)],
   ["sempaginas", "sem páginas", i => vazio(i.paginas)],
   ["semgenero", "sem gênero", i => vazio(i.generos)],
+  ["semdata", "lidos sem data", i => i.status === "lido" && !i.dataLeitura && !i.dataDesconhecida],
   ["semtexto", "sem sinopse", i => vazio(i.obs)],
-  ["semdata", "lidos sem data", i => i.status === "lido" && !i.dataLeitura],
-];
+  ["curta", "com sinopse curta", i => !vazio(i.obs) && i.obs.trim().length < 80, true],
+  ["semresumo", "lidos sem resumo", i => i.status === "lido" && vazio(i.resumo), true],
+].map(([campo, nome, falta, extra]) => [campo, nome, i => falta(i) && !(i.semDado || []).includes(campo), Boolean(extra)]);
 
 function casaFiltroExtra(i) {
   const v = String(filtroExtra.valor || "").toLowerCase();
