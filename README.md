@@ -32,11 +32,13 @@ cada item guarda o seu `perfil` (sem esse campo = principal) e o nome do perfil 
 - **Completar fichas** (menu ⋯ ou página inicial): um item por vez, com a capa grande e só os campos que faltam.
   "Salvar e próximo", "Pular", "Voltar" e "Não tem / não sei"; guarda onde você parou. Autor, editora e gêneros podem ir
   de uma vez para os outros volumes vazios da coleção. Ctrl+Enter salva
+- **Dias de leitura** (página inicial): dias seguidos, recorde, total do ano, calendário do mês e pontos do ano.
+  Avançar a página marca o dia sozinho; "Marcar dias" preenche dias antigos. Cada dia é uma linha `leitura~<perfil>~<data>`
 - **Três textos por item**: Sinopse (campo `obs`), Meu resumo (`resumo`) e Minhas anotações (`anotacao`)
 - **Dados que faltam** (Arrumar a estante): quantos itens estão sem capa, autor, ano, páginas, gênero, sinopse…; toque para ver a lista
 - Ações em lote e desfazer
 - Coleções agrupadas com painel de volumes, progresso e volumes faltantes
-- Ficha com status, nota, progresso de leitura e origem de cada dado (🌐 trazido da Minha Estante / ✍️ digitado)
+- Ficha com status, nota, progresso de leitura e os textos
 - Visões: Grade, Tabela, Séries, Faltantes e Estatísticas
 - Filtros por tipo, status, gênero, editora, tags, autor e mês de leitura
 - Leitura do código de barras (ISBN) com a câmera, inclusive vários livros seguidos
@@ -145,6 +147,7 @@ js/20-arrumar-loja.js         arrumar a estante e modo loja
 js/21-retrospectiva.js        retrospectiva do ano (imagem)
 js/22-completar.js            completar fichas, um item por vez
 js/23-situacao.js             situação e periodicidade da coleção
+js/25-dias-leitura.js         calendário e dias seguidos de leitura
 js/24-capas-pasta.js          liga as imagens da pasta img às coleções e volumes
 sw.js                         service worker: guarda os arquivos para abrir offline
 manifest.webmanifest          nome, ícones e cores do app

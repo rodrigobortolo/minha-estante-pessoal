@@ -122,7 +122,7 @@ function abrirFicha(id, manterRolagem = false) {
   const subtitulo = resto.join(": ");
 
   // linhas da tabela de dados (só as preenchidas)
-  // [rótulo, valor, campo] — o campo serve para saber a origem (🌐 online / ✍️ manual)
+  // [rótulo, valor, campo]
   const campos = [
     ["Série", i.serie ? `${i.serie}${i.volume ? " · vol. " + i.volume : ""}` : "", "serie"],
     ["Autor(es)", i.autor, "autor"], ["Editora", i.editora, "editora"], ["Ano", i.ano, "ano"],
@@ -137,7 +137,6 @@ function abrirFicha(id, manterRolagem = false) {
     ["Cópias", i.copias > 1 ? `${i.copias} exemplares` : "", "copias"],
         ["Adicionado em", i.criadoEm > 1e12 ? new Date(i.criadoEm).toLocaleDateString("pt-BR") : "", ""],
   ].filter(([, valor]) => valor);
-  const origem = i.origem || {};
   // autor(es) e editora viram links que mostram os outros livros deles
   const link = (campo, v) => `<button type="button" class="link-filtro" data-filtrar-campo="${campo}"
       data-filtrar-valor="${escapar(v)}" title="Ver todos de ${escapar(v)}">${escapar(v)}</button>`;
@@ -145,10 +144,6 @@ function abrirFicha(id, manterRolagem = false) {
     campo === "autor" ? listaAutores(String(valor).split(",").map(a => a.trim()).filter(Boolean), (a) => link("autor", a))
     : campo === "editora" ? link("editora", String(valor).trim())
     : escapar(valor);
-  const fonteCampo = (campo) => (i.fontesCampo || {})[campo] || i.fonteDados || "";
-  const marca = (campo) => origem[campo] === "online"
-    ? ` <span class="origem" title="Trazido da Minha Estante${fonteCampo(campo) ? " (" + escapar(fonteCampo(campo)) + ")" : ""}">🌐 <small>${escapar(nomeCurto(fonteCampo(campo)))}</small></span>`
-    : origem[campo] === "manual" ? ` <span class="origem" title="Digitado por você">✍️</span>` : "";
 
   // progresso da série, com um "quadradinho" para cada volume
   let blocoSerie = "";
@@ -239,12 +234,10 @@ function abrirFicha(id, manterRolagem = false) {
         ${(i.tags || []).length ? `<div class="tags" style="margin-bottom:12px">${i.tags.map(t =>
           `<button type="button" class="tag" data-tag="${escapar(t)}" title="Ver itens com esta tag">${escapar(t)}</button>`).join("")}</div>` : ""}
         <dl class="dados">
-          ${campos.map(([nome, valor, campo]) => `<dt>${nome}</dt><dd>${valorFicha(campo, valor)}${marca(campo)}</dd>`).join("")}
+          ${campos.map(([nome, valor, campo]) => `<dt>${nome}</dt><dd>${valorFicha(campo, valor)}</dd>`).join("")}
         </dl>
-        ${[["Sinopse", i.obs, marca("obs")], ["Meu resumo", i.resumo, ""], ["Minhas anotações", i.anotacao, ""]].filter(([, texto]) => texto)
-          .map(([nome, texto, m]) => `<section class="texto-ficha"><h3>${nome}${m}</h3><div class="obs">${escapar(texto)}</div></section>`).join("")}
-        ${Object.keys(origem).length ? `<p class="dica">🌐 trazido da Minha Estante${i.fonteDados ? ` (${escapar(nomeCurto(i.fonteDados))})` : ""}
-           · ✍️ digitado por você${origem.capa ? ` · capa: ${origem.capa === "online" ? "🌐 " + escapar(nomeCurto(fonteCampo("capa"))) : "✍️"}` : ""}</p>` : ""}
+        ${[["Sinopse", i.obs], ["Meu resumo", i.resumo], ["Minhas anotações", i.anotacao]].filter(([, texto]) => texto)
+          .map(([nome, texto]) => `<section class="texto-ficha"><h3>${nome}</h3><div class="obs">${escapar(texto)}</div></section>`).join("")}
         ${blocoSerie}
       </div>
     </div>
@@ -265,6 +258,8 @@ async function atualizarFicha(mudancas, mensagem, comDesfazer = false) {
   if (!item) return;
   const antes = { ...item };
   const rolagem = $("ficha").scrollTop;
+  // avançou a página ou terminou hoje? conta como dia de leitura (só trocar o status, não)
+  const desfazerDia = mudancas.status && !mudancas.dataLeitura ? null : await registrarLeitura(item, { ...item, ...mudancas });
   await bd.salvar({ ...item, ...mudancas });
   await recarregar();
   abrirFicha(fichaId, true);
@@ -274,6 +269,7 @@ async function atualizarFicha(mudancas, mensagem, comDesfazer = false) {
   avisar(mensagem, {
     texto: "Desfazer",
     acao: async () => {
+      await desfazerDia?.();
       await bd.salvar(antes);
       await recarregar();
       if ($("ficha").open && fichaId === antes.id) abrirFicha(antes.id, true);

@@ -2,10 +2,11 @@
    PARTE S — PÁGINA INICIAL
    O que importa agora, com as capas em destaque:
      1. a leitura atual (dá para salvar a página aqui mesmo) e as outras;
-     2. próximos lançamentos;
-     3. coleções em que falta pouco, com a capa do volume que falta;
-     4. o que ler depois, leituras do ano e compras do ano;
-     5. o que chegou por último, junto por coleção.
+     2. dias de leitura: calendário e dias seguidos (25-dias-leitura.js);
+     3. próximos lançamentos;
+     4. coleções em que falta pouco, com a capa do volume que falta;
+     5. o que ler depois, leituras do ano e compras do ano;
+     6. o que chegou por último, junto por coleção.
    É a primeira tela ao abrir o site (aba "Início" ou clicando no nome).
 ------------------------------------------------------------------ */
 const NOMES_MES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
@@ -99,7 +100,9 @@ async function salvarPagina(form) {
     await recarregar();
     document.dispatchEvent(new Event("itens-salvos"));
   };
+  let desfazerDia;
   try {
+    desfazerDia = await registrarLeitura(item, { ...item, paginaAtual: pagina });   // 25-dias-leitura.js
     await gravar({ ...item, paginaAtual: pagina, paginas: total });
   } catch (erro) {
     console.warn(erro);
@@ -112,7 +115,7 @@ async function salvarPagina(form) {
     await gravar({ ...agora, ...mudancasDeStatus(agora, "lido", true) });
     avisar("Marcado como lido hoje.");
   } });
-  avisar(`Página ${pagina} salva.`, { texto: "Desfazer", acao: async () => { await gravar(antes); avisar("Desfeito."); } });
+  avisar(`Página ${pagina} salva.`, { texto: "Desfazer", acao: async () => { await desfazerDia(); await gravar(antes); avisar("Desfeito."); } });
 }
 
 /* ---- 3. Falta pouco para completar ---- */
@@ -292,6 +295,7 @@ function desenharInicio() {
         </div>
       </div>
       ${blocoLeituraAtual(lendo)}
+      ${blocoDiasLeitura()}
       ${secaoInicio("Próximos lançamentos", blocoLanc && `<div class="in-lista">${blocoLanc}</div>`)}
       ${blocoQuase(series)}
       <div class="in-cartoes">${blocoLerDepois(series)}${blocoLeituras(ano)}${blocoCompras(ano)}${blocoCompletar()}</div>

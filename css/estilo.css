@@ -151,10 +151,21 @@ h2, h3 { font-weight: 600; }
 .menu-lista > button:hover, .menu-lista > button:focus-visible { background: var(--papel-2); }
 .menu-lista small { color: var(--suave); }
 .menu-lista hr { border: 0; border-top: 1px solid var(--borda); margin: 4px 6px; width: auto; }
-.menu-tema { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 8px 12px; font-size: 14px; }
-.menu-tema span { width: 100%; color: var(--suave); font-size: 13px; }
-.menu-tema button { border: 1px solid var(--borda-forte); background: var(--papel); border-radius: 999px; padding: 4px 10px; cursor: pointer; font-size: 13px; }
+/* ações parecidas na mesma linha: Exportar [Excel] [CSV] [Backup] */
+.menu-grupo { display: flex; align-items: center; gap: 4px; padding: 3px 10px; font-size: 14px; white-space: nowrap; }
+.menu-grupo span { flex: 1; }
+.menu-grupo button { border: 1px solid var(--borda-forte); background: var(--papel); color: inherit; border-radius: 999px; padding: 4px 10px; cursor: pointer; font-size: 13px; }
+.menu-grupo button:hover { background: var(--papel-2); }
+.menu-tema button { flex: 1; padding: 4px 6px; }
 .menu-tema button.ativo { background: var(--acento); border-color: var(--acento); color: var(--no-acento); }
+/* menu principal compacto: cabe na tela, sem quebrar linha */
+#menuDados .menu-lista { width: min(300px, calc(100vw - 24px)); max-height: calc(100dvh - 90px); }
+#menuDados .menu-lista > button { padding: 6px 10px; line-height: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.menu-grupo span { overflow: visible; }
+#menuDados .menu-lista hr { margin: 3px 6px; }
+#menuDados .menu-versao { margin: 2px 10px; }
+/* no toque, um pouco mais de altura */
+@media (pointer: coarse) { #menuDados .menu-lista > button { padding: 8px 10px; } .menu-grupo button { padding: 7px 11px; } .menu-tema button { padding: 7px 6px; } }
 
 /* ---------- 5. NAVEGAÇÃO (embaixo no celular) ---------- */
 .abas {
@@ -1133,4 +1144,43 @@ dialog.ficha .ficha-rodape {
   .fi-botoes .espaco { display: none; }
   .fi-botoes .btn { flex: 1 1 auto; padding: 0 10px; }
   body:has(.completar) .fab { display: none; }
+}
+
+/* ---------- 34. DIAS DE LEITURA ---------- */
+.dl-recado { font-size: 14px; color: var(--suave); text-align: right; }
+.dl-cartao { display: grid; gap: 18px; background: var(--papel); border: 1px solid var(--borda); border-radius: 16px; padding: 18px 16px; }
+.dl-numeros { display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; background: var(--papel-2); border-radius: 14px; padding: 12px 0; }
+.dl-numeros span { font-size: 13px; color: var(--suave); padding: 0 4px; }
+.dl-numeros span + span { border-left: 1px solid var(--borda-forte); }
+.dl-numeros b { display: block; font-size: 26px; font-weight: 700; line-height: 1.2; color: var(--tinta); }
+.dl-numeros small { font-size: 15px; font-weight: 500; color: var(--suave); }
+.dl-abas { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--borda); }
+.dl-abas button { all: unset; box-sizing: border-box; cursor: pointer; text-align: center; min-height: 42px; line-height: 42px; font-weight: 500; color: var(--suave); border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.dl-abas button[aria-pressed="true"] { color: var(--acento); border-color: var(--acento); }
+.dl-topo { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.dl-topo .btn-icone { font-size: 22px; }
+.dl-topo .btn-icone:disabled { opacity: .3; cursor: default; }
+.dl-mes { display: grid; justify-items: center; align-content: start; }
+.dl-mes .dl-topo, .dl-dias { width: 100%; max-width: 350px; }
+.dl-dias { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; justify-items: center; }
+.dl-dias span { font-size: 13px; color: var(--suave); }
+.dl-dias button { width: 100%; max-width: 42px; aspect-ratio: 1; padding: 0; border: 0; border-radius: 50%; background: var(--papel-2); color: var(--tinta); font: inherit; font-size: 14px; cursor: pointer; }
+.dl-dias button.leu { background: var(--acento); color: var(--no-acento); font-weight: 600; }
+.dl-dias button.hoje { box-shadow: 0 0 0 2px var(--papel), 0 0 0 4px var(--desejo); }
+.dl-dias button.escolhido { box-shadow: 0 0 0 2px var(--papel), 0 0 0 4px var(--acento); }
+.dl-dias button:disabled { opacity: .4; cursor: default; }
+.dl-detalhe { min-height: 44px; margin: 10px 0 6px !important; font-size: 14px; text-align: center; color: var(--suave); }
+.dl-detalhe b { color: var(--tinta); }
+.dl-linha { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; display: grid; grid-template-columns: 30px repeat(31, minmax(0, 1fr)); gap: 2px; align-items: center; padding: 4px 0; border-radius: 4px; }
+.dl-linha span { font-size: 12px; color: var(--suave); }
+.dl-linha i { aspect-ratio: 1; border-radius: 50%; background: color-mix(in srgb, var(--tinta) 13%, var(--papel)); }
+.dl-linha i.leu { background: var(--acento); }
+.dl-linha:hover:not(:disabled) { background: var(--papel-2); }
+.dl-linha:disabled { opacity: .45; cursor: default; }
+@media (max-width: 899px) { .dl-cartao[data-vista="mes"] .dl-ano, .dl-cartao[data-vista="ano"] .dl-mes { display: none; } }
+@media (min-width: 900px) {
+  .dl-cartao { grid-template-columns: 350px minmax(0, 1fr); gap: 20px 40px; padding: 22px; }
+  .dl-numeros { grid-column: 1 / -1; }
+  .dl-abas { display: none; }
+  .dl-linha { gap: 4px; padding: 5px 0; }
 }

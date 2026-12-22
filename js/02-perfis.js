@@ -11,6 +11,9 @@ let perfis = [{ id: PERFIL_PRINCIPAL, nome: "Principal", itens: 0 }];
 let perfilAtual = lerPref("perfil-atual") || PERFIL_PRINCIPAL;
 let perfilDoItem = new Map();      // id do item → perfil (de todos os perfis)
 
+const PREFIXO_LEITURA = "leitura~";   // um dia de leitura (25-dias-leitura.js)
+let diasLidos = new Map();         // "2026-12-22" → linha do banco (só do perfil aberto)
+const ehLeitura = (i) => String(i.id).startsWith(PREFIXO_LEITURA);
 const ehPerfil = (i) => String(i.id).startsWith(PREFIXO_PERFIL);
 const nomeDoPerfil = (id = perfilAtual) => perfis.find(p => p.id === id)?.nome || "Principal";
 
@@ -23,7 +26,7 @@ function comPerfil(banco) {
     async listar() {
       const tudo = await banco.listar();
       const guardados = tudo.filter(ehPerfil).map(i => ({ id: i.id.slice(PREFIXO_PERFIL.length), nome: i.titulo }));
-      const lista = tudo.filter(i => !ehPerfil(i));
+      const lista = tudo.filter(i => !ehPerfil(i) && !ehLeitura(i));
       perfilDoItem = new Map(lista.map(i => [i.id, i.perfil || PERFIL_PRINCIPAL]));
       const contagem = {};
       for (const p of perfilDoItem.values()) contagem[p] = (contagem[p] || 0) + 1;
@@ -32,6 +35,7 @@ function comPerfil(banco) {
         .sort((a, b) => (b.id === PERFIL_PRINCIPAL) - (a.id === PERFIL_PRINCIPAL) || a.nome.localeCompare(b.nome, "pt-BR"));
       // o perfil aberto foi apagado em outro aparelho? volta para o principal
       if (!perfis.some(p => p.id === perfilAtual)) { perfilAtual = PERFIL_PRINCIPAL; gravarPref("perfil-atual", perfilAtual); }
+      diasLidos = new Map(tudo.filter(i => ehLeitura(i) && (i.perfil || PERFIL_PRINCIPAL) === perfilAtual).map(i => [i.dia, i]));
       mostrarPerfil();
       return lista.filter(i => (i.perfil || PERFIL_PRINCIPAL) === perfilAtual).map(i => ({ ...i, perfil: perfilAtual }));
     },

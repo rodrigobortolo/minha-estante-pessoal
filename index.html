@@ -67,14 +67,19 @@
         <button type="button" id="btnSemCapa">🖼️ Itens sem capa</button>
         <button type="button" id="btnCapasPasta" title="Usa as imagens da pasta img do site (publicadas junto no GitHub)">📁 Capas da pasta img</button>
         <hr>
-        <button type="button" id="btnExportarXLSX">📊 Exportar para Excel <small>(editar e importar de volta)</small></button>
-        <button type="button" id="btnImportar">📥 Importar <small>(Excel, CSV ou backup)</small></button>
-        <button type="button" id="btnExportar">💾 Backup completo <small>(.json)</small></button>
-        <button type="button" id="btnExportarCSV">📄 Exportar CSV</button>
-        <button type="button" id="btnModeloCSV">📝 Baixar modelo do Excel</button>
+        <div class="menu-grupo" role="group" aria-label="Exportar">
+          <span>📤 Exportar</span>
+          <button type="button" id="btnExportarXLSX" title="Para editar no Excel e importar de volta">Excel</button>
+          <button type="button" id="btnExportarCSV" title="Planilha em texto simples">CSV</button>
+          <button type="button" id="btnExportar" title="Backup completo (.json), com itens e dias de leitura">Backup</button>
+        </div>
+        <div class="menu-grupo" role="group" aria-label="Importar">
+          <span>📥 Importar</span>
+          <button type="button" id="btnImportar" title="Excel, CSV ou backup">Arquivo</button>
+          <button type="button" id="btnModeloCSV" title="Baixar uma planilha modelo">Modelo</button>
+        </div>
         <hr>
-        <div class="menu-tema" role="group" aria-label="Tema">
-          <span>Tema</span>
+        <div class="menu-grupo menu-tema" role="group" aria-label="Tema">
           <button type="button" data-paleta="auto">Auto</button>
           <button type="button" data-paleta="clara">Clara</button>
           <button type="button" data-paleta="escura">Escura</button>
@@ -565,5 +570,6 @@
 <script src="js/22-completar.js" defer></script>
 <script src="js/23-situacao.js" defer></script>
 <script src="js/24-capas-pasta.js" defer></script>
+<script src="js/25-dias-leitura.js" defer></script>
 </body>
 </html>

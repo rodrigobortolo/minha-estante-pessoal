@@ -14,7 +14,7 @@ const fecharMenu = () => { $("menuDados").open = false; };
 
 $("btnExportar").addEventListener("click", () => {
   fecharMenu();
-  const json = JSON.stringify({ versao: 1, exportadoEm: new Date().toISOString(), itens }, null, 2);
+  const json = JSON.stringify({ versao: 1, exportadoEm: new Date().toISOString(), itens, leituras: [...diasLidos.values()] }, null, 2);
   baixar(json, `estante-pessoal-${hojeISO()}.json`, "application/json");
   gravarPref("ultimo-backup", Date.now());     // para o lembrete de backup
   desenhar();
@@ -72,10 +72,16 @@ $("arquivoImportar").addEventListener("change", async (e) => {
         entram.push(item);       // mesmo id = atualiza; id novo = adiciona
       }
     }
-    avisar(`Importando ${entram.length} itens…`);
+    // dias de leitura: entram no perfil aberto, sem apagar os que já existem
+    for (const l of [...(dados.leituras || []), ...lista.filter(i => i && ehLeitura(i))]) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(l?.dia || "") || diasLidos.has(l.dia)) continue;
+      entram.push({ ...novoDia(l.dia), itens: l.itens || {} });
+    }
+    const dias = entram.filter(ehLeitura).length, qtd = entram.length - dias;
+    avisar(`Importando ${qtd} itens…`);
     await salvarVarios(entram);
     await recarregar();
-    avisar(`${entram.length} itens importados.${semCapa ? ` ${semCapa} tinham capa de outro site e ficaram sem capa.` : ""}`);
+    avisar(`${qtd} itens importados.${dias ? ` ${plural(dias, "dia", "dias")} de leitura.` : ""}${semCapa ? ` ${semCapa} tinham capa de outro site e ficaram sem capa.` : ""}`);
   } catch {
     avisar("Arquivo inválido. Use um backup exportado por este catálogo.");
   }
